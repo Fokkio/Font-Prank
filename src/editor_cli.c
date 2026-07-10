@@ -1,0 +1,6 @@
+#include "editor.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+static int read_all(const char *path,uint8_t **data,size_t *length){FILE *file=fopen(path,"rb");long size;if(file==NULL)return 0;if(fseek(file,0,SEEK_END)!=0||(size=ftell(file))<=0||fseek(file,0,SEEK_SET)!=0){fclose(file);return 0;}*data=(uint8_t *)malloc((size_t)size);if(*data==NULL||fread(*data,1U,(size_t)size,file)!=(size_t)size){free(*data);fclose(file);return 0;}fclose(file);*length=(size_t)size;return 1;}
+int main(int argc,char **argv){uint8_t *input=NULL,*output=NULL;size_t input_length=0U,output_length=0U;EditStatus status;FILE *file;if(argc!=3){fprintf(stderr,"Usage: ttf-editor input.ttf output.ttf\n");return 2;}if(!read_all(argv[1],&input,&input_length)){fprintf(stderr,"read failed\n");return 1;}status=editor_build_prank(input,input_length,&output,&output_length);free(input);if(status!=EDIT_OK){fprintf(stderr,"edit failed: %s\n",editor_status_message(status));return 1;}file=fopen(argv[2],"wb");if(file==NULL||fwrite(output,1U,output_length,file)!=output_length){if(file!=NULL)fclose(file);free(output);fprintf(stderr,"write failed\n");return 1;}fclose(file);free(output);printf("Created %s (%lu bytes)\n",argv[2],(unsigned long)output_length);return 0;}

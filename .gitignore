@@ -1,0 +1,61 @@
+# Build outputs
+/bin/*
+!/bin/.gitkeep
+*.exe
+*.dll
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+
+# Font inputs and generated outputs
+/fonts/source/*
+!/fonts/source/.gitkeep
+/fonts/output/*
+!/fonts/output/.gitkeep
+*.ttf
+*.otf
+*.ttc
+*.woff
+*.woff2
+
+# Font inspection and verification artifacts
+*.ttx
+*.xml
+*-check.*
+*-regression.*
+*-temp.*
+
+# Test and coverage artifacts
+coverage/
+*.gcda
+*.gcno
+*.gcov
+test-results/
+
+# Logs and crash dumps
+*.log
+*.dmp
+*.stackdump
+
+# Editor and IDE settings
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.code-workspace
+
+# Windows and macOS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
